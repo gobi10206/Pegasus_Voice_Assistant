@@ -1,0 +1,84 @@
+# =====================================================================
+# Pegasus Voice Assistant — Logging Configuration
+# Loaded via logging.config.dictConfig(). Rotated file handlers keep
+# logs bounded; console handler is human-readable for development.
+# =====================================================================
+
+version: 1
+disable_existing_loggers: false
+
+formatters:
+  standard:
+    format: "%(asctime)s | %(levelname)-8s | %(name)-25s | %(message)s"
+    datefmt: "%Y-%m-%d %H:%M:%S"
+  detailed:
+    format: "%(asctime)s | %(levelname)-8s | %(name)-25s | %(filename)s:%(lineno)d | %(message)s"
+    datefmt: "%Y-%m-%d %H:%M:%S"
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    level: INFO
+    formatter: standard
+    stream: ext://sys.stdout
+
+  app_file:
+    class: logging.handlers.RotatingFileHandler
+    level: DEBUG
+    formatter: detailed
+    filename: logs/pegasus.log
+    maxBytes: 10485760        # 10 MB
+    backupCount: 5
+    encoding: utf8
+
+  security_file:
+    class: logging.handlers.RotatingFileHandler
+    level: INFO
+    formatter: detailed
+    filename: logs/security.log
+    maxBytes: 10485760
+    backupCount: 10
+    encoding: utf8
+
+  voice_file:
+    class: logging.handlers.RotatingFileHandler
+    level: DEBUG
+    formatter: detailed
+    filename: logs/voice.log
+    maxBytes: 10485760
+    backupCount: 5
+    encoding: utf8
+
+  error_file:
+    class: logging.handlers.RotatingFileHandler
+    level: ERROR
+    formatter: detailed
+    filename: logs/errors.log
+    maxBytes: 10485760
+    backupCount: 5
+    encoding: utf8
+
+loggers:
+  pegasus:
+    level: DEBUG
+    handlers: [console, app_file, error_file]
+    propagate: false
+
+  pegasus.auth:
+    level: INFO
+    handlers: [console, security_file, error_file]
+    propagate: false
+
+  pegasus.voice:
+    level: DEBUG
+    handlers: [voice_file, error_file]
+    propagate: false
+
+  pegasus.automation:
+    level: INFO
+    handlers: [console, app_file, security_file, error_file]
+    propagate: false
+
+root:
+  level: WARNING
+  handlers: [console, error_file]

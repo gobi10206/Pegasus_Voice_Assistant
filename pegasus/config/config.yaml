@@ -1,0 +1,86 @@
+# =====================================================================
+# Pegasus Voice Assistant — Main Configuration
+# Non-secret settings only. Secrets (API keys, DB passwords) live in
+# .env, which is loaded separately and referenced here via ${VAR_NAME}.
+# =====================================================================
+
+app:
+  name: "Pegasus Voice Assistant"
+  version: "0.1.0"
+  environment: "development"        # development | staging | production
+  owner_display_name: "Gobinath"
+  start_on_boot: false              # user enables explicitly after setup
+  ui_theme: "dark_glass"
+
+wake_word:
+  phrase: "hello pegasus i am gobinath"
+  engine: "porcupine"               # porcupine | openwakeword
+  sensitivity: 0.55
+  listen_mode: "low_power"          # continuously listens at low duty cycle
+
+voice:
+  stt:
+    offline_engine: "vosk"          # vosk | whisper_local
+    online_engine: "cloud_stt"
+    default_mode: "auto"            # auto | offline | online
+  tts:
+    engine: "edge_tts"              # edge_tts | coqui | pyttsx3
+    voice_id: "en-US-GuyNeural"
+    speaking_rate: 1.0
+
+ai:
+  router:
+    default_mode: "auto"            # auto | offline_only | online_only
+    offline_first_for: ["general_knowledge", "system_command"]
+    always_online_for: ["current_events", "live_data"]
+    confidence_threshold: 0.62      # below this, offline answer escalates to online
+  offline:
+    provider: "ollama"
+    default_model: "llama3:8b"
+    host: "http://127.0.0.1:11434"
+  online:
+    default_provider: "anthropic"
+    default_model: "claude-sonnet-5"
+    timeout_seconds: 30
+
+database:
+  driver: "sqlite"                  # sqlite (dev/default) | mysql (enterprise deployments)
+  sqlite_path: "database/pegasus.db"
+  mysql:
+    host: "${MYSQL_HOST}"
+    port: 3306
+    name: "${MYSQL_DB_NAME}"
+    user: "${MYSQL_USER}"
+    password: "${MYSQL_PASSWORD}"
+
+security:
+  require_confirmation_for:
+    - "file_delete"
+    - "system_shutdown"
+    - "system_restart"
+    - "network_change"
+  session_timeout_minutes: 30
+  max_failed_auth_attempts: 5
+  lockout_minutes: 15
+  encryption_algorithm: "AES-256-GCM"
+  password_hash_algorithm: "bcrypt"
+
+logging:
+  level: "INFO"                     # DEBUG | INFO | WARNING | ERROR
+  directory: "logs"
+  max_file_size_mb: 10
+  backup_count: 5
+  log_voice_transcripts: true
+  log_command_execution: true
+
+plugins:
+  directory: "plugins"
+  auto_load: true
+  require_manifest: true            # every plugin must declare permissions up front
+
+system_monitoring:
+  poll_interval_seconds: 5
+  alert_cpu_percent: 90
+  alert_ram_percent: 90
+  alert_disk_percent: 95
+  alert_battery_percent: 15

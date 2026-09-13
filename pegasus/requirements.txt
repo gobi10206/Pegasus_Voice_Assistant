@@ -1,0 +1,77 @@
+# UI
+PySide6>=6.11
+
+# Configuration
+PyYAML>=6.0
+python-dotenv>=1.2
+pydantic>=2.10
+
+# Database
+SQLAlchemy>=2.0
+alembic>=1.16
+PyMySQL>=1.1
+
+# Speech
+SpeechRecognition>=3.17
+vosk>=0.3.45
+PyAudio>=0.2.14
+edge-tts>=7.2
+pyttsx3>=2.99
+pvporcupine>=4.0
+
+# AI
+openai>=2.0
+anthropic>=0.60
+ollama>=0.6
+langchain>=0.3
+faiss-cpu>=1.11
+
+# Desktop
+pyautogui>=0.9.54
+keyboard>=0.13.5
+mouse>=0.7.1
+psutil>=7.0
+plyer>=2.1
+pywin32>=312
+comtypes>=1.4
+GPUtil>=1.4
+WMI>=1.5.1
+pycaw>=2024.1
+win10toast>=0.9
+
+# Web
+selenium>=4.30
+beautifulsoup4>=4.13
+requests>=2.32
+
+# Documents
+pdfplumber>=0.11
+PyMuPDF>=1.28
+python-docx>=1.2
+openpyxl>=3.1
+watchdog>=6.0
+
+# Networking
+scapy>=2.6
+speedtest-cli>=2.1
+
+# Security
+cryptography>=45
+bcrypt>=4.3
+
+# Scheduling
+schedule>=1.2
+APScheduler>=3.11
+
+# Data Science
+numpy>=2.3
+pandas>=2.3
+matplotlib>=3.10
+scipy>=1.16
+scikit-learn>=1.7
+networkx>=3.5
+
+# API
+fastapi>=0.118
+uvicorn>=0.37
+flask>=3.1

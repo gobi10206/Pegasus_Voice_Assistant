@@ -1,0 +1,35 @@
+# =====================================================================
+# Pegasus Voice Assistant — Development Dependencies
+# Python 3.10.x
+#
+# Install:
+# pip install -r requirements.txt
+# pip install -r requirements-dev.txt
+# =====================================================================
+
+-r requirements.txt
+
+# ---------------- Testing ----------------
+pytest==9.1.1
+pytest-cov==7.1.0
+pytest-mock==3.15.1
+pytest-qt==4.5.0
+pytest-asyncio==1.4.0
+
+# ---------------- Code Quality ----------------
+black==26.5.1
+ruff==0.15.21
+mypy==2.3.0
+pre-commit==4.6.0
+
+# ---------------- Build ----------------
+pyinstaller==6.21.0
+
+# ---------------- Documentation ----------------
+sphinx==9.1.0
+sphinx-rtd-theme==3.1.0
+
+numpy==2.5.1
+pandas==3.0.4
+scipy==1.18.0
+scikit-learn==1.9.0
