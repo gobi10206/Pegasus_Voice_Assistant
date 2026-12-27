@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PEGASUS AI</string>
+    <string name="tagline">Your Intelligence. Your Command.</string>
+    <string name="wake_word_service_channel">Pegasus wake word</string>
+    <string name="wake_word_service_text">Listening for \"Hey Pegasus\"</string>
+</resources>

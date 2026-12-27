@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original PEGASUS AI emblem: a flaming winged horse-head crest.
+     Red -> fiery orange -> golden yellow gradient, no text. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <aapt:attr name="android:fillColor" xmlns:aapt="http://schemas.android.com/aapt">
+        <gradient
+            android:endX="240"
+            android:endY="240"
+            android:startX="0"
+            android:startY="0"
+            android:type="linear">
+            <item android:color="#FF8B0000" android:offset="0" />
+            <item android:color="#FFFF5A00" android:offset="0.55" />
+            <item android:color="#FFFFC400" android:offset="1" />
+        </gradient>
+    </aapt:attr>
+
+    <!-- Outer flame of the mane -->
+    <path
+        android:fillColor="#FFB30000"
+        android:pathData="M120,14
+            C132,34 128,48 142,56
+            C164,44 186,52 190,76
+            C214,84 222,112 206,130
+            C224,146 218,178 192,186
+            C196,212 168,228 146,216
+            C132,234 100,234 88,216
+            C60,228 34,210 40,186
+            C14,176 10,146 28,130
+            C12,112 22,84 46,76
+            C50,52 74,44 94,56
+            C106,46 108,34 120,14 Z" />
+
+    <!-- Wing feathers -->
+    <path
+        android:fillColor="#FFFF5A00"
+        android:pathData="M52,150
+            C40,118 58,84 92,74
+            C76,96 74,116 86,132
+            C70,132 58,140 52,150 Z" />
+    <path
+        android:fillColor="#FFFF7A1A"
+        android:pathData="M188,150
+            C200,118 182,84 148,74
+            C164,96 166,116 154,132
+            C170,132 182,140 188,150 Z" />
+
+    <!-- Horse head silhouette -->
+    <path
+        android:fillColor="#FF1A0505"
+        android:pathData="M118,66
+            C102,70 92,84 90,100
+            L74,132
+            C70,140 74,148 84,148
+            L96,148
+            C96,162 104,174 118,178
+            L118,196
+            L142,196
+            L142,176
+            C160,166 168,148 164,126
+            C160,100 142,80 118,66 Z" />
+
+    <!-- Golden mane flame over the head -->
+    <path
+        android:fillColor="#FFFFC400"
+        android:pathData="M120,54
+            C112,74 122,84 114,100
+            C130,92 142,98 146,112
+            C154,96 148,74 134,62
+            C130,58 124,54 120,54 Z" />
+
+    <!-- Eye -->
+    <path
+        android:fillColor="#FFFFC400"
+        android:pathData="M104,108 L116,104 L112,114 Z" />
+
+    <!-- Inner fire -->
+    <path
+        android:fillColor="#FFFFE58A"
+        android:pathData="M120,120
+            C112,134 116,146 108,156
+            C124,152 136,158 138,172
+            C146,156 140,134 120,120 Z" />
+
+    <!-- Spark stars -->
+    <path
+        android:fillColor="#FFFFC400"
+        android:pathData="M46,52 L50,62 L60,66 L50,70 L46,80 L42,70 L32,66 L42,62 Z" />
+    <path
+        android:fillColor="#FFFFC400"
+        android:pathData="M196,44 L199,52 L207,55 L199,58 L196,66 L193,58 L185,55 L193,52 Z" />
+    <path
+        android:fillColor="#FFFFE58A"
+        android:pathData="M200,196 L202,202 L208,204 L202,206 L200,212 L198,206 L192,204 L198,202 Z" />
+</vector>
