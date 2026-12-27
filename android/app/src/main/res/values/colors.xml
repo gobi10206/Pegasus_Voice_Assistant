@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="deep_red">#FF8B0000</color>
+    <color name="fire_orange">#FFFF5A00</color>
+    <color name="golden_yellow">#FFFFC400</color>
+    <color name="icon_background">#FF120608</color>
+</resources>
